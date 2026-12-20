@@ -16,6 +16,7 @@
     about: { en: 'About', fr: 'About' },
     events: { en: 'Editions', fr: 'Éditions' },
     contact: { en: 'Contact', fr: 'Contact' },
+    privacy: { en: 'Privacy', fr: 'Confidentialité' },
   };
   let view = null;
 
@@ -63,7 +64,7 @@
   }
 
   /* ---------- Router + crate transition ---------- */
-  const routeOf = () => ({ about: 'about', events: 'events', contact: 'contact' })[location.hash.replace(/^#\/?/, '')] || 'home';
+  const routeOf = () => ({ about: 'about', events: 'events', contact: 'contact', privacy: 'privacy' })[location.hash.replace(/^#\/?/, '')] || 'home';
 
   async function go(name, first) {
     if (!first && name === view) { scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
@@ -142,7 +143,7 @@
     slides[slide].classList.add('is-on');
   }, 2800);
 
-  /* ---------- Contact form: delivered to the gallery's inbox by FormSubmit ---------- */
+  /* ---------- Contact form: delivered to the gallery's inbox by Formspree ---------- */
   const form = $('.form');
   const sendBtn = $('.form button[type="submit"]');
   form.addEventListener('submit', async e => {
@@ -152,14 +153,10 @@
     sendBtn.disabled = true;
     $('.form__wait').hidden = false;
     try {
-      const res = await fetch('https://formsubmit.co/ajax/serieye@gmail.com', {
-        method: 'POST',
-        keepalive: true, // FormSubmit can take a minute to answer: the message still leaves if the visitor closes the page
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), _subject: 'SeriEYE website — new message', _template: 'table' })
-      });
-      // FormSubmit answers 200 with success "false" until the inbox owner has activated the form.
-      if (String((await res.json()).success) !== 'true') throw new Error('not delivered');
+      const data = new FormData(form);
+      data.set('subject', 'SeriEYE website — ' + data.get('subject')); // Formspree uses "subject" as the email's subject line
+      const res = await fetch('https://formspree.io/f/xvgwgalq', { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+      if (!res.ok) throw new Error('not delivered');
       $('.form__done').hidden = false;
       sendBtn.hidden = true;
     } catch {
