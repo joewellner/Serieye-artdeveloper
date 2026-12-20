@@ -139,6 +139,10 @@ h1 em, h2 em, h3 em, blockquote em { color: var(--taupe); }
 .nav__lang i { width: 1px; height: 1em; background: currentColor; opacity: .4; }
 .nav__lang span { opacity: .4; transition: opacity .4s; }
 html[data-lang="en"] .nav__lang [data-l="en"], html[data-lang="fr"] .nav__lang [data-l="fr"] { opacity: 1; }
+/* Away from the top of a page the menu sits on a veil, so it stays readable over photographs. */
+.nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); opacity: 0; transition: opacity .5s, background-color .5s; }
+.nav.is-solid::before { opacity: .92; }
+.nav.is-dark::before { background: var(--night); }
 .nav.is-dark { color: var(--paper); }
 .nav.is-dark .nav__logo img { filter: invert(1); }
 .nav.is-hidden { transform: translateY(-110%); }

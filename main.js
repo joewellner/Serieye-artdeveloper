@@ -192,6 +192,7 @@
 
     // Nav: hide on the way down, flip colours over dark rooms.
     nav.classList.toggle('is-hidden', y > lastY && y > vh * .6);
+    nav.classList.toggle('is-solid', y > 40);
     lastY = y;
     const dark = $$('[data-dark]').some(d => {
       if (!d.offsetParent) return false;
