@@ -152,6 +152,12 @@
     $('.form__fail').hidden = true;
     sendBtn.disabled = true;
     $('.form__wait').hidden = false;
+    // FormSubmit sometimes takes minutes: past 15 s, and on failure, offer the same message as a ready-made email.
+    const d = Object.fromEntries(new FormData(form));
+    const mail = 'mailto:serieye@gmail.com?subject=' + encodeURIComponent('SeriEYE website — ' + d.subject)
+      + '&body=' + encodeURIComponent([d.message, '', d.name, d.phone].join('\n'));
+    $$('.form__fail a, .form__slow a').forEach(a => { a.href = mail; });
+    const slow = setTimeout(() => { $('.form__slow').hidden = false; }, 15000);
     try {
       // The previous site's Formspree form accepted messages but delivered them to an inbox nobody reads.
       const res = await fetch('https://formsubmit.co/ajax/serieye@gmail.com', {
@@ -168,6 +174,8 @@
       $('.form__fail').hidden = false;
       sendBtn.disabled = false;
     }
+    clearTimeout(slow);
+    $('.form__slow').hidden = true;
     $('.form__wait').hidden = true;
   });
 

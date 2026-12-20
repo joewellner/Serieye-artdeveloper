@@ -365,8 +365,8 @@ html[data-lang="en"] .nav__lang [data-l="en"], html[data-lang="fr"] .nav__lang [
 .form .btn { justify-self: start; }
 .form__done { display: flex; align-items: center; gap: 1rem; font: italic 400 1.3rem/1.3 var(--serif); }
 .form__done[hidden] { display: none; }
-.form__fail, .form__wait { color: var(--ink-soft); }
-.form__fail a { text-decoration: underline; }
+.form__fail, .form__wait, .form__slow { color: var(--ink-soft); }
+.form__fail a, .form__slow a { text-decoration: underline; }
 .form .btn:disabled { opacity: .5; pointer-events: none; }
 .form__done svg { width: 44px; flex: none; fill: none; stroke: var(--taupe); overflow: visible; animation: blink 3s var(--ease-io) infinite; }
 .form__done circle { fill: var(--taupe); }
