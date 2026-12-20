@@ -130,6 +130,7 @@ h1 em, h2 em, h3 em, blockquote em { color: var(--taupe); }
 
 /* ---------- Nav ---------- */
 .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 2.5rem; padding: 1.6rem var(--pad); color: var(--ink); transition: color .5s, transform .6s var(--ease); }
+.nav__logo { flex: none; }
 .nav__logo img { height: clamp(22px, 2.3vw, 30px); width: auto; transition: filter .5s; }
 .nav__links { margin-left: auto; display: flex; gap: clamp(1.2rem, 3vw, 3rem); }
 .nav__links a { position: relative; font: 400 .74rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; padding: .6em 0; }
@@ -428,6 +429,26 @@ html[data-lang="en"] .nav__lang [data-l="en"], html[data-lang="fr"] .nav__lang [
   .contact__img { display: none; }
   .contact__info li { grid-template-columns: 1fr; gap: .5rem; }
   .crate__stencil--b { display: none; }
+}
+
+/* Tablets in portrait use the one-column layout: keep photographs from filling the whole screen. */
+@media (min-width: 600px) and (max-width: 860px) {
+  .beyond__a, .home-ideal__a, .about-hero__portrait, .advisory__img { max-width: 26rem; }
+  .vision__b { width: 22rem; }
+  .ed--paris .ed__hang, .ed--pantin .ed__hang { max-width: 34rem; }
+}
+
+/* Phones held sideways: the title covers the whole film, so the veil stays even to keep it readable. */
+@media (max-width: 860px) and (max-height: 500px) {
+  .hero__film::after { background: rgba(245, 241, 235, .8); }
+}
+
+/* Narrow phones (small Android, iPhone SE and mini): the menu no longer fits and was crushing the logo. */
+@media (max-width: 389px) {
+  .nav { gap: .7rem; }
+  .nav__links { gap: .7rem; }
+  .nav__links a, .nav__lang { font-size: .58rem; letter-spacing: .08em; }
+  .nav__logo img { height: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
