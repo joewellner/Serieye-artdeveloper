@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.serieye.com/sitemap.xml
+Sitemap: https://serieye-artdeveloper.com/sitemap.xml

@@ -1,182 +1,599 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- ✅ Nouveau titre -->
-  <title>SeriEYE – Contemporary Art & Design Gallery</title>
-
-  <!-- ✅ Nouvelle description -->
-  <meta name="description" content="SeriEYE is a contemporary art and design gallery curating immersive experiences at the crossroads of art, design, and lifestyle.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="about.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeriEYE — Nomadic Gallery of Contemporary Art &amp; Design</title>
+  <meta name="description" content="SeriEYE is a nomadic gallery of contemporary art, collectible design and exceptional craftsmanship. Paris · Athens · Rome · Milan · Tinos · Pantin · Elsewhere.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2312100d'/%3E%3Cpath d='M6 24 Q24 6 42 24 Q24 42 6 24Z' fill='none' stroke='%23cdbfb0' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23cdbfb0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="main-nav">
-      <div class="nav-left">
-        <a href="index.html">
-          <img src="assets/logo.png" alt="Logo SeriEYE" class="logo-img">
-        </a>
-      </div>
-      <div class="nav-right">
-        <a href="gallery.html" class="nav-link">Gallery</a>
-        <a href="index.html" class="nav-link active">About EYƎ</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="events.html" class="nav-link">Events</a>
-      </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">About EYƎ</h1>
-                <div class="hero-subtitle"></div>
-                <p class="hero-tagline">A contemporary art and design gallery like no other.</p>
-            </div>
-            <div class="hero-image">
-                <img src="assets/images/florent-portrait.jpg" alt="Florent Serieye" class="portrait-image">
-                <div class="image-frame"></div>
-            </div>
+  <!-- The crate: Florent's reading of the logo — two mirrored E's are the crate, the Y is the artwork. -->
+  <div class="crate" aria-hidden="true">
+    <div class="crate__door crate__door--l">
+      <span class="crate__stencil crate__stencil--t">SeriEYE — Nomadic gallery</span>
+      <span class="crate__stencil crate__stencil--b">Fragile · Handle with Eye</span>
+      <span class="crate__letter">E</span>
+    </div>
+    <div class="crate__door crate__door--r">
+      <span class="crate__stencil crate__stencil--t">Art · Design · Food · People</span>
+      <span class="crate__stencil crate__stencil--b">This side up ↑</span>
+      <span class="crate__letter crate__letter--flip">E</span>
+    </div>
+    <span class="crate__y">Y</span>
+    <span class="crate__label">Nomadic by nature</span>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="eye-cursor" aria-hidden="true">
+    <svg viewBox="0 0 48 30"><path d="M2 15 Q24 -5 46 15 Q24 35 2 15Z"/><circle class="eye-cursor__pupil" cx="24" cy="15" r="5"/></svg>
+  </div>
+  <div class="peek" aria-hidden="true"><img alt=""></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#/" aria-label="SeriEYE — home"><img src="assets/img/logo.png" alt="SeriEYE"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#/about" data-route="about">About</a>
+      <a href="#/events" data-route="events"><span class="en">Editions</span><span class="fr">Éditions</span></a>
+      <a href="#/contact" data-route="contact">Contact</a>
+    </nav>
+    <button class="nav__lang" type="button" aria-label="Switch language"><span data-l="en">EN</span><i></i><span data-l="fr">FR</span></button>
+  </header>
+
+  <main>
+
+    <!-- ============================== HOME ============================== -->
+    <section class="view" data-view="home" data-title="SeriEYE — Nomadic Gallery of Contemporary Art & Design">
+
+      <div class="hero">
+        <!-- The gallery film, trimmed to the pieces still represented. Muted, so it may autoplay. -->
+        <div class="hero__film rv">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" aria-label="Film of pieces from the SeriEYE selection">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+          </video>
         </div>
+
+        <div class="hero__text">
+          <p class="eyebrow rv" style="--d:.1s">Paris · Athens · Rome · Milan · Tinos · Pantin · Elsewhere</p>
+          <h1 class="hero__title mask">
+            <span class="mask__line" style="--d:.15s"><span>SeriEYE is</span></span>
+            <span class="mask__line" style="--d:.27s"><span><em>nomadic</em></span></span>
+            <span class="mask__line" style="--d:.39s"><span>by nature.</span></span>
+          </h1>
+          <p class="hero__sub rv" style="--d:.7s">
+            <span class="en">More than a gallery, a state of mind.</span>
+            <span class="fr">Plus qu’une galerie, un état d’esprit.</span>
+          </p>
+        </div>
+
+        <div class="hero__foot">
+          <a class="scrollcue rv" style="--d:1s" href="#/" data-scroll-next><i></i>
+            <span class="en">Enter</span><span class="fr">Entrer</span>
+          </a>
+          <div class="film-ctl rv" style="--d:1.1s">
+            <span class="film-ctl__label"><span class="en">The film</span><span class="fr">Le film</span></span>
+            <span class="film-ctl__bar"><i></i></span>
+            <button class="film-ctl__btn" type="button" aria-pressed="false">
+              <span class="is-playing">Pause</span>
+              <span class="is-paused"><span class="en">Play</span><span class="fr">Lecture</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Art</span><b></b><span><em>Design</em></span><b></b><span>Food</span><b></b><span><em>People</em></span><b></b>
+          <span>Possibilities</span><b></b><span><em>Nomadic by nature</em></span><b></b>
+        </div>
+      </div>
+
+      <div class="manifesto">
+        <p class="label rv"><span class="en">The gallery</span><span class="fr">La galerie</span></p>
+        <p class="manifesto__big en" data-words>Founded in Paris by Florent Serieye, SeriEYE is a nomadic gallery of contemporary art and collectible design.</p>
+        <p class="manifesto__big fr" data-words>Fondée à Paris par Florent Serieye, SeriEYE est une galerie nomade d’art contemporain et de design de collection.</p>
+        <div class="manifesto__cols">
+          <p class="rv">
+            <span class="en">Florent works closely with artists over time, bringing their work into conversation with the architecture of each venue. In Paris, visitors can discover the works by appointment at his apartment gallery.</span>
+            <span class="fr">Florent accompagne les artistes dans la durée et imagine pour chaque édition un dialogue entre leurs œuvres et le lieu qui les accueille. À Paris, la découverte se poursuit sur rendez-vous à l’appartement-galerie.</span>
+          </p>
+          <a class="link rv" style="--d:.15s" href="#/about">
+            <span class="en">Discover the Eye</span><span class="fr">Découvrir l’œil</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sel">
+        <div class="sel__body">
+          <header class="sel__head">
+            <div>
+              <p class="label"><span class="en">A curated journey</span><span class="fr">Un parcours choisi</span></p>
+              <h2 class="sel__title">
+                <span class="en">Matter, gesture<br>and <em>emotion.</em></span>
+                <span class="fr">La matière, le geste<br>et l’<em>émotion.</em></span>
+              </h2>
+            </div>
+            <div class="sel__nav">
+              <button class="sel__btn" type="button" data-dir="-1" aria-label="Previous pieces" disabled>←</button>
+              <button class="sel__btn" type="button" data-dir="1" aria-label="Next pieces">→</button>
+            </div>
+          </header>
+          <div class="sel__track" tabindex="0" role="region" aria-label="Selected pieces">
+            <figure class="piece piece--l"><img src="assets/img/hd-papadaki.jpg" alt="Layered stoneware sculpture by Dionysia Papadaki" loading="lazy"><figcaption><b>Dionysia Papadaki</b><span class="en">Ceramic sculpture</span><span class="fr">Sculpture céramique</span></figcaption></figure>
+            <figure class="piece piece--m"><img src="assets/img/hd-cavagna.jpg" alt="Black folded ceramic by Lorène Cavagna" loading="lazy"><figcaption><b>Lorène Cavagna</b><span class="en">Ceramics</span><span class="fr">Céramique</span></figcaption></figure>
+            <figure class="piece piece--l"><img src="assets/img/hd-perrolle.jpg" alt="Carved and burnt wood sculpture by Maxime Perrolle" loading="lazy"><figcaption><b>Maxime Perrolle</b><span class="en">Sculpture on wood</span><span class="fr">Sculpture sur bois</span></figcaption></figure>
+            <figure class="piece piece--m"><img src="assets/img/hd-arkali.jpg" alt="Stoneware and fur sculpture by Dimitra Arkali" loading="lazy"><figcaption><b>Dimitra Arkali</b><span class="en">Ceramics</span><span class="fr">Céramique</span></figcaption></figure>
+            <figure class="piece piece--l"><img src="assets/img/hd-keslassy.jpg" alt="GAIA, white ceramic seat by Caroline Keslassy" loading="lazy"><figcaption><b>Caroline Keslassy</b><span class="en">GAIA — ceramic</span><span class="fr">GAIA — céramique</span></figcaption></figure>
+            <figure class="piece piece--m"><img src="assets/img/hd-economides.jpg" alt="Dark stoneware vessel by Maria Economides" loading="lazy"><figcaption><b>Maria Economides</b><span class="en">Ceramics</span><span class="fr">Céramique</span></figcaption></figure>
+            <figure class="piece piece--l"><img src="assets/img/hd-lemaire.jpg" alt="Luminous white sculpture by Mona Lemaire" loading="lazy"><figcaption><b>Mona Lemaire</b><span>Sculpture</span></figcaption></figure>
+            <figure class="piece piece--m"><img src="assets/img/hd-hymne.jpg" alt="Walnut and ceramic side table by HYMNE" loading="lazy"><figcaption><b>HYMNE</b><span class="en">Walnut &amp; ceramic</span><span class="fr">Noyer &amp; céramique</span></figcaption></figure>
+            <figure class="piece piece--l"><img src="assets/img/hd-zyuzina.jpg" alt="Painted ceramic by Lora Zyuzina" loading="lazy"><figcaption><b>Lora Zyuzina</b><span>Sculpture</span></figcaption></figure>
+            <figure class="piece piece--s"><img src="assets/img/hd-sankowski.jpg" alt="Brass sculpture by Édouard Sankowski" loading="lazy"><figcaption><b>Édouard Sankowski</b><span class="en">Brass</span><span class="fr">Laiton</span></figcaption></figure>
+            <figure class="piece piece--m"><img src="assets/img/hd-moreno.jpg" alt="Ceramic tower by Andrea Moreno" loading="lazy"><figcaption><b>Andrea Moreno</b><span class="en">Collectible design</span><span class="fr">Design de collection</span></figcaption></figure>
+            <blockquote class="sel__end">
+              <span class="en">“…as if I were acquiring it<br>for my <em>own home.</em>”</span>
+              <span class="fr">« …comme si je les acquérais<br>pour mon <em>lieu de vie.</em> »</span>
+            </blockquote>
+          </div>
+          <div class="sel__floor"><i></i></div>
+        </div>
+      </div>
+
+      <div class="vision">
+        <figure class="vision__a unveil"><img src="assets/img/athina-12.jpg" alt="Two ceramics and a carved wood sculpture on white plinths at Art Athina" loading="lazy" data-parallax=".07"></figure>
+        <div class="vision__text">
+          <p class="label rv"><span class="en">Curatorial vision</span><span class="fr">Le regard</span></p>
+          <h2 class="mask">
+            <span class="mask__line"><span>Art is <em>shown.</em></span></span>
+            <span class="mask__line" style="--d:.12s"><span>Objects are <em>lived with.</em></span></span>
+            <span class="mask__line" style="--d:.24s"><span>People <em>meet.</em></span></span>
+          </h2>
+          <p class="rv" style="--d:.3s">
+            <span class="en">Each piece stands on its own. Seen alongside another, it can reveal something unexpected. SeriEYE’s curatorial eye brings these connections into focus, drawing together works by artists from different disciplines, generations and places.</span>
+            <span class="fr">Chaque pièce existe individuellement, mais prend une nouvelle dimension dans sa proximité avec les autres. Le regard de SeriEYE réside précisément dans ces rapprochements : faire cohabiter des pratiques, des générations et des géographies différentes pour révéler des liens qui n’étaient pas nécessairement évidents.</span>
+          </p>
+        </div>
+        <figure class="vision__b unveil"><img src="assets/img/hd-papadaki-2.jpg" alt="Layered porcelain sculpture on a steel plinth" loading="lazy" data-parallax=".12"></figure>
+      </div>
+
+      <div class="beyond">
+        <div class="beyond__text">
+          <p class="label rv">Art · Design · Food · People</p>
+          <h2 class="mask">
+            <span class="mask__line"><span class="en">More than</span><span class="fr">Plus qu’une</span></span>
+            <span class="mask__line" style="--d:.12s"><span class="en">an <em>exhibition.</em></span><span class="fr"><em>exposition.</em></span></span>
+          </h2>
+          <p class="beyond__sub rv" style="--d:.16s"><span class="en">SeriEYE at the table.</span><span class="fr">SeriEYE à table.</span></p>
+          <p class="rv" style="--d:.2s">
+            <span class="en">At each SeriEYE edition, conversations begin among the works and continue over a meal. From opening receptions to gala dinners, chef Nicolas Zanel, the gallery’s culinary partner, creates a menu for each occasion — from the opening cocktail to the gala dinner.</span>
+            <span class="fr">SeriEYE imagine ses éditions comme des moments à vivre. L’expérience se prolonge autour de rencontres, de conversations et de moments gastronomiques imaginés avec le chef Nicolas Zanel, partenaire de SeriEYE — du cocktail d’ouverture au dîner de gala.</span>
+          </p>
+          <a class="btn btn--ink rv" style="--d:.3s" href="https://nicolaszanel.com/" target="_blank" rel="noopener">
+            <span class="en">The chef’s website</span><span class="fr">Le site du chef</span>
+          </a>
+        </div>
+        <figure class="beyond__a unveil"><img src="assets/img/ed6-dinner.jpg" alt="Gala dinner table at the Hôtel Mona Bismarck" loading="lazy" data-parallax=".06"></figure>      </div>
+
+      <div class="invite" data-dark>
+        <div class="invite__text">
+          <p class="label rv"><span class="en">Next edition</span><span class="fr">Prochaine édition</span></p>
+          <h2 class="mask">
+            <span class="mask__line"><span class="en">See you</span><span class="fr">Rendez-vous</span></span>
+            <span class="mask__line" style="--d:.12s"><span class="en"><em>in 2027.</em></span><span class="fr"><em>en 2027.</em></span></span>
+          </h2>
+          <p class="rv" style="--d:.2s">
+            <span class="en">Each edition takes over a singular venue, in a city that matters in the world of creation. City and dates will be announced to our guests first.</span>
+            <span class="fr">Chaque édition investit un lieu singulier, dans une ville qui compte dans la création. La ville et les dates seront d’abord annoncées à nos invités.</span>
+          </p>
+          <a class="btn rv" style="--d:.3s" href="#/contact">
+            <span class="en">Request an invitation</span><span class="fr">Demander une invitation</span>
+          </a>
+        </div>
+        <div class="invite__card rv" style="--d:.1s">
+          <img class="invite__logo" src="assets/img/logo.png" alt="SeriEYE">
+          <div class="invite__window" data-slides>
+            <img src="assets/img/hd-papadaki.jpg" alt="" class="is-on">
+            <img src="assets/img/hd-cavagna.jpg" alt="" loading="lazy">
+            <img src="assets/img/hd-perrolle.jpg" alt="" loading="lazy">
+            <img src="assets/img/hd-arkali.jpg" alt="" loading="lazy">
+            <img src="assets/img/hd-keslassy.jpg" alt="" loading="lazy">
+          </div>
+          <p class="invite__meta"><span class="en">Edition #8 — to be announced</span><span class="fr">Édition #8 — à annoncer</span></p>
+        </div>
+      </div>
+
+      <div class="cities" data-dark>
+        <p class="label rv"><span class="en">The gallery travels</span><span class="fr">La galerie voyage</span></p>
+        <div class="cities__row" style="--dir:-1"><span>Paris</span><span><em>Athens</em></span><span>Rome</span><span><em>Milan</em></span><span>Tinos</span><span><em>Pantin</em></span><span>Elsewhere</span></div>
+        <div class="cities__row" style="--dir:1;--base:-36vw"><span><em>Tinos</em></span><span>Pantin</span><span><em>Elsewhere</em></span><span>Paris</span><span><em>Athens</em></span><span>Rome</span><span><em>Milan</em></span></div>
+        <div class="cities__foot">
+          <p class="rv">
+            <span class="en">Each place the gallery takes over becomes the starting point of a new story.</span>
+            <span class="fr">Chaque lieu investi par la galerie devient le point de départ d’une nouvelle narration.</span>
+          </p>
+          <a class="link rv" style="--d:.15s" href="#/events"><span class="en">See the editions</span><span class="fr">Voir les éditions</span></a>
+        </div>
+      </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="content-container">
-            
-            <!-- Introduction -->
-            <section class="intro-section">
-                <div class="intro-text">
-                    <p class="intro-paragraph">
-                        SeriEYE is a contemporary art and design gallery unlike any other. At the crossroads of a gallery, an experiential space, a lifestyle hub, and a celebration of gastronomy.
-                    </p>
-                    <p class="intro-paragraph">
-                        A nomadic contemporary art and design gallery with no fixed walls, it travels the world.
-                        Across the globe, it inhabits unique spaces that reflect its identity. SeriEYE brings together collectors and artists in immersive evenings, events, and dinners that highlight gastronomy — featuring the creative and generous cuisine of Chef Nicolas Zanel.
+    <!-- ============================== ABOUT ============================== -->
+    <section class="view" data-view="about" data-title="About — SeriEYE" hidden>
 
-
-                    </p>
-                </div>
-            </section>
-
-            <!-- Philosophy Section -->
-            <section class="philosophy-section">
-                <div class="philosophy-content">
-                    <div class="philosophy-text">
-                        <p>
-                            SeriEYE showcases only artworks, furniture, and objects selected with both intuition and discernment.
-                            Each piece is carefully chosen through my eye for its uniqueness, strength, and beauty — and also for its long-term potential, not in a speculative sense, but with enlightened boldness, as if I were acquiring it for my own home.
-                        </p>
-                        <p class="philosophy-highlight">
-                            Yes, SeriEYE could be seen as an “idealized home,” because it brings together everything that matters deeply to me: art, design, meaningful encounters, and the joy of sharing a table.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Founder Quote -->
-            <section class="quote-section">
-                <div class="quote-container">
-                    <blockquote class="founder-quote">
-                        <p>
-                            "I was born Serieye, and my surname holds the very quality that defines me: the Eye.
-                             My life journey as a globetrotter in the service of beauty, fashion, lifestyle, and later art, has allowed me to sharpen this Eye — a compass in the fog — spotting emerging creators ahead of time, making choices with discernment, instinct, and conviction, both for myself and those around me, in a deeply human way.
-                             Intuitively, I have built a true global network of people who share my philosophy."
-                        </p>
-                        <p class="quote-continuation">
-                            "It is this vision that I now dare to share with you — artists, clients, and friends — through this bold project, into which I pour all my discernment and insight, my heart and my energy: the SeriEYE project."
-                        </p>
-                        <cite class="founder-name">Florent Serieye, Founder</cite>
-                    </blockquote>
-                </div>
-            </section>
-
-            <!-- What We Do Section -->
-            <section class="what-we-do-section">
-                <h2 class="section-title">What We Do</h2>
-                <div class="features-grid">
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon"></div>
-                        <h3 class="feature-title">A Free and Nomadic Gallery</h3>
-                        <p class="feature-description">
-                            Independent, flexible, and human-scale, SeriEYE travels and appears in cities that matter in the world of creation — following the rhythm of major global art events.
-                            It stops in places like Paris, Geneva, Athens, Mumbai, Rome, Dubai, and Nice, among others.
-                        </p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon"></div>
-                        <h3 class="feature-title">With every edition</h3>
-                        <p class="feature-description">
-                           a new space buzzing with contagious energy an unexpected setting transformed into a meeting point between contemporary design, emerging art, and gastronomy. Each edition takes place in a singular venue that reflects the cultural identity of the host city.
-                        </p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon"></div>
-                        <h3 class="feature-title">Collaborations in unique locations</h3>
-                        <p class="feature-description">
-                            Driven by a spirit of human and artistic convergence, SeriEYE partners with institutions and brands to host events in spaces like cultural venues within embassies or the headquarters of friendly brands.
-                            These collaborations give invited local designers and artists the opportunity to create interdisciplinary projects.
-                        </p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon"></div>
-                        <h3 class="feature-title">Meaningful encounters</h3>
-                        <p class="feature-description">
-                            Because each artwork tells the story of its creator, it sparks connection and weaves a deeply human network.
-                            Artists, collectors, and friends meet in a qualitative way, forging meaningful bonds that go far beyond a simple transaction between artist and buyer.
-                        </p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon"></div>
-                        <h3 class="feature-title">Food for the soul — and the senses</h3>
-                        <p class="feature-description">
-                            Because a complete experience must also be flavorful, gastronomy plays a central role — with the creative and generous cuisine of Chef Nicolas Zanel and/or local chefs who craft culinary experiences inspired by the artworks on display, offering guests the chance to quite literally taste the art.
-                        </p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon"></div>
-                        <h3 class="feature-title">Sustainability & Respect</h3>
-                        <p class="feature-description">
-                            Respect is our guiding principle.
-                            Each event integrates sustainable practices — using recycled materials for installations, and prioritizing local products for the culinary experiences.
-                        </p>
-                    </div>
-
-                </div>
-            </section>
-
+      <div class="about-hero">
+        <div class="about-hero__text">
+          <p class="eyebrow rv"><span class="en">Florent Serieye, founder</span><span class="fr">Florent Serieye, fondateur</span></p>
+          <h1 class="page-title mask">
+            <span class="mask__line" style="--d:.1s"><span>SeriEYE</span></span>
+            <span class="mask__line" style="--d:.22s"><span><em>is…</em></span></span>
+          </h1>
+          <p class="about-hero__lead rv" style="--d:.5s">
+            <span class="en">A contemporary art and design gallery like no other.</span>
+            <span class="fr">Une galerie d’art contemporain et de design pas comme les autres.</span>
+          </p>
         </div>
-    </main>
+        <figure class="about-hero__portrait unveil framed">
+          <img src="assets/img/florent.jpg" alt="Florent Serieye seated on a sculptural stool" data-parallax=".08">
+        </figure>
+      </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-content">
-        <p class="footer-text">© 2025 SeriEYE - Art and Design Gallery</p>
-        <p class="footer-text">
-          Website by Joe Wellner – <a href="mailto:joewellner2@gmail.com" class="footer-link">joewellner2@gmail.com</a>
-        </p>
-        <div class="footer-links">
-          <a href="gallery.html" class="footer-link">Gallery</a>
-          <a href="index.html" class="footer-link">About EYƎ</a>
-          <a href="contact.html" class="footer-link">Contact</a>
-          <a href="events.html" class="footer-link">Events</a>
-          <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <blockquote class="quote">
+        <svg class="quote__eye" viewBox="0 0 48 30" aria-hidden="true"><path d="M2 15 Q24 -5 46 15 Q24 35 2 15Z"/><circle cx="24" cy="15" r="5"/></svg>
+        <p class="quote__big en" data-words>My gallery takes its name from my surname, Serieye. Look closely and you’ll find the word “eye” in it. Travel and my work in beauty, fashion and lifestyle shaped the way I look at art today.</p>
+        <p class="quote__big fr" data-words>Mon patronyme est SeriEYE, et il contient cette qualité qui me définit : l’œil. Mon parcours de globe-trotter au service de la beauté, de la mode, de l’art de vivre puis de l’art m’a permis de l’affiner, cet œil — comme une boussole dans le brouillard.</p>
+        <div class="quote__rest">
+          <p class="rv">
+            <span class="en">I’m drawn to artists and designers who have a language of their own. Sometimes I come across their work early on. I trust that first instinct, then take the time to get to know the person behind the work and follow it as it develops.</span>
+            <span class="fr">Repérer des créateurs émergents avec un temps d’avance, opérer des choix d’œuvres avec exigence, instinct et conviction — pour moi-même et pour mes proches, de manière profondément humaine. Intuitivement, j’ai créé un véritable réseau global de gens qui partagent ma philosophie.</span>
+          </p>
+          <p class="rv" style="--d:.12s">
+            <span class="en">SeriEYE grew out of those relationships. For each edition, I choose a setting and bring together works I’d like to see in conversation. What I enjoy most is being there when an artist, a collector or a friend notices something I hadn’t seen myself.</span>
+            <span class="fr">C’est cette vision que j’ose aujourd’hui partager avec vous — artistes, clients et amis — au travers de ce projet fou, dans lequel je mets toute mon exigence et ma sagacité, mon cœur et mon énergie : le projet SeriEYE.</span>
+          </p>
+          <cite class="rv" style="--d:.2s">Florent Serieye</cite>
+        </div>
+      </blockquote>
+
+      <div class="home-ideal">
+        <figure class="home-ideal__a unveil"><img src="assets/img/home-salon.jpg" alt="A Parisian living room with ceramic seats, a pale sofa and flowers by the window" loading="lazy" data-parallax=".06"><figcaption class="home-ideal__cap"><span class="en">Inside the apartment gallery</span><span class="fr">Dans l’appartement-galerie</span></figcaption></figure>
+        <div class="home-ideal__text">
+          <p class="label rv"><span class="en">The philosophy</span><span class="fr">La philosophie</span></p>
+          <h2 class="mask">
+            <span class="mask__line"><span class="en">My idea</span><span class="fr">Un « chez moi »</span></span>
+            <span class="mask__line" style="--d:.12s"><span class="en">of <em>home.</em></span><span class="fr"><em>idéalisé.</em></span></span>
+          </h2>
+          <p class="rv" style="--d:.2s">
+            <span class="en">I choose each work of art, piece of furniture or object as if I were choosing it for my own home. Sometimes it’s the shape that catches my eye, sometimes the way a material has been worked. What draws me back to a piece is the sense that I’ll keep discovering something in it over time.</span>
+            <span class="fr">SeriEYE ne présente que des œuvres, des meubles et des objets choisis avec intuition et raison. Finement sélectionnés grâce à mon œil pour leur unicité, leur force et leur beauté, et pour leur potentiel dans le temps — pas de manière spéculative, mais avec une audace éclairée.</span>
+          </p>
+          <p class="rv" style="--d:.3s">
+            <span class="en">In my Paris apartment gallery, I live with these pieces and welcome visitors by appointment. It’s where everything I love comes together: art, design, conversation and the joy of sharing a table.</span>
+            <span class="fr">SeriEYE catalyse tout ce qui me tient à cœur : l’art, le design, les belles rencontres et le plaisir de la table.</span>
+          </p>
+          <div class="home-ideal__actions rv" style="--d:.4s">
+            <a class="btn btn--ink" href="#/contact"><span class="en">Request a private visit</span><span class="fr">Demander une visite privée</span></a>
+            <a class="link" href="#/events"><span class="en">See the editions</span><span class="fr">Voir les éditions</span></a>
+          </div>
+        </div>
+        <figure class="home-ideal__b unveil"><img src="assets/img/home-cheminee.jpg" alt="A painted ceramic on a marble mantelpiece beside white hyacinths" loading="lazy" data-parallax=".12"></figure>
+      </div>
+
+      <div class="advisory">
+        <figure class="advisory__img unveil"><img src="assets/img/hd-lemaire.jpg" alt="A luminous sculpture beside three paintings in a white panelled room" loading="lazy" data-parallax=".06"></figure>
+        <div class="advisory__text">
+          <p class="label rv"><span class="en">Art advisory</span><span class="fr">Conseil en art</span></p>
+          <h2 class="mask">
+            <span class="mask__line"><span class="en">Bespoke,</span><span class="fr">Sur mesure,</span></span>
+            <span class="mask__line" style="--d:.12s"><span class="en"><em>beyond the walls.</em></span><span class="fr"><em>hors les murs.</em></span></span>
+          </h2>
+          <p class="rv" style="--d:.2s">
+            <span class="en">SeriEYE Gallery supports artists and designers through exhibitions beyond the gallery walls and bespoke art advisory projects.</span>
+            <span class="fr">Installée à Paris, SeriEYE Gallery accompagne artistes et designers à travers des expositions hors les murs et des projets de conseil en art sur mesure.</span>
+          </p>
+          <p class="rv" style="--d:.3s">
+            <span class="en">The gallery works closely with collectors, architects and interior designers to source artworks and collectible design pieces for private residences and other one-of-a-kind spaces. Each selection begins with the architecture itself. The scale of a room, the way light enters it and the materials already in place all guide the choice of works. Where a project calls for a commissioned piece, the gallery brings artists and craftspeople into the conversation.</span>
+            <span class="fr">La galerie intervient auprès des collectionneurs et des professionnels de l’architecture intérieure dans la recherche d’œuvres et de savoir-faire d’exception — à travers des sélections personnalisées et des projets sur mesure.</span>
+          </p>
+          <a class="link rv" style="--d:.4s" href="#/contact"><span class="en">Start a conversation</span><span class="fr">Engager la conversation</span></a>
         </div>
       </div>
-    </footer>
 
-    <script src="about.js"></script>
+      <div class="is" data-dark>
+        <aside class="is__side">
+          <p class="label"><span class="en">What we do</span><span class="fr">Ce que nous faisons</span></p>
+          <h2>SeriEYE <em>is…</em></h2>
+          <div class="compass">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="96"/>
+              <g class="compass__ticks"></g>
+              <path d="M44 100 Q100 52 156 100 Q100 148 44 100Z"/>
+              <circle cx="100" cy="100" r="7"/>
+              <g class="compass__needle"><path d="M100 14 L106 100 L100 112 L94 100Z"/></g>
+            </svg>
+            <span class="compass__num">01</span>
+          </div>
+        </aside>
+        <ol class="is__list">
+          <li>
+            <h3><span class="en">A free and nomadic gallery</span><span class="fr">Une galerie libre et nomade</span></h3>
+            <p><span class="en">Independent, flexible and human-scale, SeriEYE travels and appears in cities that matter in the world of creation — following the rhythm of major art events. Paris, Athens, Rome, Milan, Tinos, Pantin — and elsewhere.</span>
+               <span class="fr">Libre, flexible et à taille humaine, SeriEYE voyage et se produit dans des villes qui comptent dans la création, en suivant le calendrier des grands événements d’art. Paris, Athènes, Rome, Milan, Tinos, Pantin — et ailleurs.</span></p>
+          </li>
+          <li>
+            <h3><span class="en">With every edition, a new place</span><span class="fr">À chaque édition, un nouveau lieu</span></h3>
+            <p><span class="en">A new space buzzing with contagious energy — an unexpected setting transformed into a meeting point between contemporary design, emerging art and gastronomy. Each edition takes place in a singular venue that reflects the cultural identity of the host city.</span>
+               <span class="fr">Un lieu bouillonnant d’énergie communicative — un espace inattendu transformé en lieu de rencontre entre le design contemporain, l’art émergent et la gastronomie. Chaque édition se déroule dans un cadre singulier, reflétant l’identité culturelle de la ville hôte.</span></p>
+          </li>
+          <li>
+            <h3><span class="en">Collaborations in unique locations</span><span class="fr">Des collaborations dans des lieux inédits</span></h3>
+            <p><span class="en">Driven by a spirit of human and artistic convergence, SeriEYE partners with institutions and brands to host events in spaces like cultural venues within embassies or the home of a friendly brand — giving invited designers and artists the opportunity to create interdisciplinary projects.</span>
+               <span class="fr">Dans un esprit de convergence humaine et artistique, SeriEYE s’associe à d’autres galeries, structures, entreprises et marques pour organiser des événements dans des lieux comme l’espace culturel d’une ambassade ou l’espace d’une marque amie — et y faire naître des collaborations interdisciplinaires.</span></p>
+          </li>
+          <li>
+            <h3><span class="en">Meaningful encounters</span><span class="fr">Des rencontres précieuses</span></h3>
+            <p><span class="en">Because each artwork tells the story of its creator, it sparks connection and weaves a deeply human network. Artists, collectors and friends meet in a qualitative way, forging bonds that go far beyond a simple transaction.</span>
+               <span class="fr">Parce qu’une œuvre raconte le parcours de son créateur, elle génère une expérience et tisse un réseau profondément humain. Artistes, clients et amis font connaissance de manière qualitative, et tissent un lien précieux qui dépasse la dimension purement transactionnelle.</span></p>
+          </li>
+          <li>
+            <h3><span class="en">Food for the soul — and the senses</span><span class="fr">L’art rencontre la gastronomie</span></h3>
+            <p><span class="en">Because a complete experience must also be flavorful, gastronomy plays a central role — with the creative and generous cuisine of Chef Nicolas Zanel, or local chefs who craft culinary experiences inspired by the artworks on display. Guests quite literally taste the art.</span>
+               <span class="fr">Une expérience complète se doit aussi de nourrir les sens. La gastronomie occupe une place centrale, avec les menus créatifs et généreux du chef Nicolas Zanel — ou de chefs locaux qui conçoivent des expériences culinaires inspirées des œuvres exposées. Un festin pour les yeux autant que pour le palais.</span></p>
+          </li>
+          <li>
+            <h3><span class="en">Sustainability &amp; respect</span><span class="fr">Durabilité &amp; respect</span></h3>
+            <p><span class="en">Respect — for people, places and the planet — is our guiding principle. Each edition integrates sustainable practices: recycled materials for installations, and local products for the culinary experiences.</span>
+               <span class="fr">Le respect — des personnes, des lieux et de la planète — est une valeur fondamentale. Chaque édition intègre des pratiques durables : matériaux recyclés pour les installations, produits locaux privilégiés dans les expériences culinaires.</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="outro">
+        <h2 class="mask"><span class="mask__line"><span class="en">Come and <em>see.</em></span><span class="fr">Venez <em>voir.</em></span></span></h2>
+        <a class="btn btn--ink rv" style="--d:.2s" href="#/events"><span class="en">The editions</span><span class="fr">Les éditions</span></a>
+      </div>
+    </section>
+
+    <!-- ============================== EVENTS ============================== -->
+    <section class="view" data-view="events" data-title="Editions — SeriEYE" hidden>
+
+      <div class="page-head">
+        <p class="eyebrow rv"><span class="en">Season 2026 — a matter of encounter</span><span class="fr">Saison 2026 — a matter of encounter</span></p>
+        <h1 class="page-title mask"><span class="mask__line" style="--d:.1s"><span class="en">Editions</span><span class="fr">Éditions</span></span></h1>
+        <p class="page-head__lead rv" style="--d:.5s">
+          <span class="en">No exhibition titles — only editions. A place. A selection. An encounter. A different story.</span>
+          <span class="fr">Pas de titres d’exposition — seulement des éditions. Un lieu. Des œuvres. Des rencontres. Une histoire différente.</span>
+        </p>
+      </div>
+
+      <!-- Edition #7 — Art Athina -->
+      <article class="ed ed--athens">
+        <header class="ed__head">
+          <div>
+            <p class="ed__num rv">Edition <em>#7</em> · <span class="en">November 2026</span><span class="fr">Novembre 2026</span></p>
+            <h2 class="mask"><span class="mask__line"><span>Art Athina</span></span></h2>
+          </div>
+          <dl class="facts rv" style="--d:.15s">
+            <div><dt>Dates</dt><dd><span class="en">12 – 16 November 2026</span><span class="fr">12 – 16 novembre 2026</span></dd></div>
+            <div><dt><span class="en">Venue</span><span class="fr">Lieu</span></dt><dd><span class="en">Onassis Ready, Athens</span><span class="fr">Onassis Ready, Athènes</span></dd></div>
+            <div><dt><span class="en">Booth</span><span class="fr">Stand</span></dt><dd>D6</dd></div>
+          </dl>
+        </header>
+        <div class="ed__hang">
+          <figure class="unveil" style="--s:6"><img src="assets/img/athina-01.jpg" alt="The SeriEYE stand at Art Athina: white walls, red paintings and ceramics on plinths" loading="lazy"></figure>
+          <figure class="unveil" style="--s:2"><img src="assets/img/athina-11.jpg" alt="A ceramic vessel and a carved wood sculpture on white plinths" loading="lazy"></figure>
+          <figure class="unveil" style="--s:4"><img src="assets/img/athina-04.jpg" alt="Corner of the stand with a red painting and red and blue ceramics" loading="lazy"></figure>
+          <p class="ed__credit">Photos — Giannis Boziaris</p>
+        </div>
+        <div class="ed__body">
+          <div class="ed__text">
+            <p class="rv">
+              <span class="en">From 12 to 16 November 2026, SeriEYE returned to Art Athina for its second participation, this time at Onassis Ready. Ten artistic practices formed a conversation between painting, sculpture and collectible design. Rather than a conventional fair display, the presentation was conceived as a temporary exhibition: an invitation to discover works through their relationships, their material presence and the space between them.</span>
+              <span class="fr">Du 12 au 16 novembre 2026, SeriEYE revenait à Art Athina pour sa deuxième participation, cette fois à Onassis Ready. Dix pratiques artistiques y formaient une conversation entre peinture, sculpture et design de collection. Plutôt qu’un stand de foire classique, la présentation était pensée comme une exposition temporaire : une invitation à découvrir les œuvres à travers leurs relations, leur présence matérielle et l’espace qui les sépare.</span>
+            </p>
+            <h3 class="rv"><span class="en">A dialogue in <em>red</em> &amp; white</span><span class="fr">Un dialogue en <em>rouge</em> &amp; blanc</span></h3>
+            <p class="rv">
+              <span class="en">Red became the starting point of Edition #7, echoing the visual identity of Art Athina. Against an entirely white setting, the red ceramic sculpture by Dionysia Papadaki and the expressive painting of Aggela Kougli established a powerful visual dialogue. Red was not a decorative accent, but a curatorial thread connecting gesture, emotion and form.</span>
+              <span class="fr">Le rouge est devenu le point de départ de l’Édition #7, en écho à l’identité visuelle d’Art Athina. Dans un décor entièrement blanc, la sculpture en céramique rouge de Dionysia Papadaki et la peinture expressive d’Aggela Kougli installaient un dialogue visuel puissant. Le rouge n’était pas un accent décoratif, mais un fil curatorial reliant le geste, l’émotion et la forme.</span>
+            </p>
+            <h3 class="rv"><span class="en">Why Athens?</span><span class="fr">Pourquoi Athènes ?</span></h3>
+            <p class="rv">
+              <span class="en">For Florent Serieye, Greece has been a personal destination for three decades, with Tinos becoming a place of attachment and inspiration. Athens extends that relationship into the gallery’s artistic journey — a commitment to a vibrant creative scene and to lasting connections between Greek and international artists, collectors and design professionals.</span>
+              <span class="fr">Pour Florent Serieye, la Grèce est une destination personnelle depuis trois décennies, et Tinos un lieu d’attachement et d’inspiration. Athènes prolonge cette relation dans le parcours artistique de la galerie — un engagement envers une scène créative vibrante et des liens durables entre artistes, collectionneurs et professionnels du design, grecs et internationaux.</span>
+            </p>
+          </div>
+          <aside class="ed__artists rv">
+            <p class="label"><span class="en">The artists</span><span class="fr">Les artistes</span></p>
+            <p class="ed__count"><span class="en">Ten practices. Different geographies. One shared language.</span><span class="fr">Dix pratiques. Des géographies différentes. Un langage commun.</span></p>
+            <ul><li>Aggela Kougli</li><li>Andrea Moreno</li><li>Ayse Demir</li><li>Dimitra Arkali</li><li>Dionysia Papadaki</li><li>Eric Gillmann</li><li>Lora Zyuzina</li><li>Lorène Cavagna</li><li>Maxime Perrolle</li><li>Mona Lemaire</li></ul>
+          </aside>
+        </div>
+      </article>
+
+      <!-- Edition #6 — French Collection -->
+      <article class="ed ed--paris">
+        <header class="ed__head">
+          <div>
+            <p class="ed__num rv">Edition <em>#6</em> · <span class="en">October 2026</span><span class="fr">Octobre 2026</span></p>
+            <h2 class="mask"><span class="mask__line"><span>French Collection</span></span></h2>
+          </div>
+          <dl class="facts rv" style="--d:.15s">
+            <div><dt>Dates</dt><dd><span class="en">20 – 25 October 2026</span><span class="fr">20 – 25 octobre 2026</span></dd></div>
+            <div><dt><span class="en">Venue</span><span class="fr">Lieu</span></dt><dd>Hôtel Mona Bismarck<br>34 avenue de New York, 75116 Paris</dd></div>
+            <div><dt><span class="en">During</span><span class="fr">Pendant</span></dt><dd>Art Basel Paris · Design Miami Paris</dd></div>
+          </dl>
+        </header>
+        <div class="ed__hang">
+          <figure class="unveil" style="--s:4"><img src="assets/img/ed6-window.jpg" alt="White ceramic seats and a luminous sculpture by a tall window overlooking the Seine" loading="lazy"></figure>
+          <figure class="unveil" style="--s:4"><img src="assets/img/ed6-salon.jpg" alt="Works on plinths in a panelled salon with herringbone parquet" loading="lazy"></figure>
+          <figure class="unveil" style="--s:2"><img src="assets/img/ed6-dark.jpg" alt="Two tall dark sculptures beside a fireplace" loading="lazy"></figure>
+          <figure class="unveil" style="--s:2"><img src="assets/img/ed6-lamp.jpg" alt="Luminous white sculpture on a plinth" loading="lazy"></figure>
+        </div>
+        <div class="ed__body">
+          <div class="ed__text">
+            <p class="rv">
+              <span class="en">From 20 to 25 October 2026, SeriEYE Gallery took over the Hôtel Mona Bismarck for the fourth edition of French Collection, during the week of Art Basel Paris and Design Miami Paris. Artists and studios composed a selection where contemporary art, collectible design and craftsmanship converse.</span>
+              <span class="fr">Du 20 au 25 octobre 2026, SeriEYE Gallery a investi l’Hôtel Mona Bismarck à l’occasion de la quatrième édition de French Collection, pendant la semaine d’Art Basel Paris et de Design Miami Paris. Artistes et studios composaient une sélection où art contemporain, design de collection et savoir-faire dialoguent.</span>
+            </p>
+            <h3 class="rv"><span class="en">Contemporary creation meets <em>architecture</em></span><span class="fr">La création contemporaine face à l’<em>architecture</em></span></h3>
+            <p class="rv">
+              <span class="en">Facing the Seine and the Eiffel Tower, the enfilade of salons, the wood panelling and the parquet floors of the hôtel particulier offered an intimate setting. Light surfaces sit alongside darker volumes, worked textures meet clean lines. Each piece keeps its singularity while taking part in a collective composition.</span>
+              <span class="fr">Face à la Seine et à la tour Eiffel, les salons en enfilade, les boiseries et les parquets de l’hôtel particulier offraient un cadre intimiste à cette rencontre. Les surfaces claires côtoient des volumes plus sombres, les textures travaillées rencontrent des lignes épurées. Chaque pièce conserve sa singularité tout en participant à une composition collective.</span>
+            </p>
+            <p class="rv">
+              <span class="en">The encounters around the works continued at the opening cocktail and the gala dinner.</span>
+              <span class="fr">Les rencontres autour des œuvres se sont prolongées lors du cocktail d’ouverture et du dîner de gala.</span>
+            </p>
+          </div>
+          <aside class="ed__artists rv">
+            <p class="label"><span class="en">The artists</span><span class="fr">Les artistes</span></p>
+            <p class="ed__count"><span class="en">Singular perspectives. A dialogue between art and design.</span><span class="fr">Des regards singuliers. Un dialogue entre art et design.</span></p>
+            <ul><li>Andrea Moreno</li><li>Antoine Bécognée</li><li>Atelier Lisa Rousseau</li><li>Caroline Keslassy</li><li>Dionysia Papadaki</li><li>Dimitra Arkali</li><li>Edouard Sankowski</li><li>Eric Gillmann</li><li>HYMNE</li><li>Lora Zyuzina</li><li>Lorène Cavagna</li><li>Maria Economides</li><li>Maxime Perrolle</li><li>Mona Lemaire</li></ul>
+          </aside>
+        </div>
+      </article>
+
+      <!-- Edition #5 — Paris Design Week, Pantin -->
+      <article class="ed ed--pantin" data-dark>
+        <header class="ed__head">
+          <div>
+            <p class="ed__num rv">Edition <em>#5</em> · <span class="en">September 2026</span><span class="fr">Septembre 2026</span></p>
+            <h2 class="mask"><span class="mask__line"><span>Paris Design Week</span></span></h2>
+          </div>
+          <dl class="facts rv" style="--d:.15s">
+            <div><dt>Dates</dt><dd><span class="en">9 – 18 September 2026</span><span class="fr">9 – 18 septembre 2026</span></dd></div>
+            <div><dt><span class="en">Venue</span><span class="fr">Lieu</span></dt><dd>27 rue Jacques Cottin, 93500 Pantin</dd></div>
+            <div><dt><span class="en">Theme</span><span class="fr">Thème</span></dt><dd>The Art of Presence</dd></div>
+          </dl>
+        </header>
+        <div class="ed__hang">
+          <figure class="unveil" style="--s:5"><img src="assets/img/ed5-stand.jpg" alt="Ceramics on plinths in the Pantin space" loading="lazy"></figure>
+          <figure class="unveil" style="--s:3"><img src="assets/img/ed5-main.jpg" alt="Sculptures and a ceramic totem" loading="lazy"></figure>
+          <figure class="unveil" style="--s:4"><img src="assets/img/ed5-c.jpg" alt="A staged interior under an industrial brick wall" loading="lazy"></figure>
+        </div>
+        <div class="ed__body">
+          <div class="ed__text">
+            <p class="rv">
+              <span class="en">For its fifth edition, SeriEYE Gallery continued its nomadic journey and settled in Pantin, for an exhibition bringing together contemporary artists, designers and craftspeople from different horizons. Conceived as a scenography rather than a traditional hanging, Edition #5 put art, design and craftsmanship in dialogue.</span>
+              <span class="fr">Pour sa cinquième édition, SeriEYE Gallery poursuit son aventure nomade et s’installe à Pantin, le temps d’une exposition réunissant artistes, designers et artisans contemporains venus de différents horizons. Pensée comme une scénographie plutôt que comme un accrochage traditionnel, Edition #5 fait dialoguer art, design et savoir-faire.</span>
+            </p>
+            <h3 class="rv">The Art of <em>Presence</em></h3>
+            <p class="rv">
+              <span class="en">Painting, sculpture, ceramics, glass, furniture, objects and installations coexist along a route where works answer one another through matter, volumes, gestures and contrasts. Contemporary objects, crafted with intention — for a more sensitive and lasting world.</span>
+              <span class="fr">Peinture, sculpture, céramique, verre, mobilier, objets et installations cohabitent dans un parcours où les œuvres se répondent par la matière, les volumes, les gestes et les contrastes. Edition #5 parle avant tout de rencontre : entre l’art et le design, entre les artistes et le public, entre Paris et ailleurs.</span>
+            </p>
+          </div>
+          <aside class="ed__artists rv">
+            <p class="label"><span class="en">The artists</span><span class="fr">Les artistes</span></p>
+            <p class="ed__count"><span class="en">Different geographies. One temporary conversation.</span><span class="fr">Des géographies différentes. Une conversation temporaire.</span></p>
+            <ul><li>Andrea Moreno</li><li>Aggela Kougli</li><li>Atelier Lisa Rousseau</li><li>Ayse Demir</li><li>Caroline Keslassy</li><li>Dionysia Papadaki</li><li>Dimitra Arkali</li><li>Edouard Sankowski</li><li>Eric Gillmann</li><li>HYMNE</li><li>Iasonas Kampanis</li><li>Lora Zyuzina</li><li>Lorène Cavagna</li><li>Maria Economides</li><li>Marie Piselli</li><li>Maxime Perrolle</li><li>Mimmo</li><li>Mona Lemaire</li><li>Studio Goudelis</li></ul>
+          </aside>
+        </div>
+      </article>
+
+      <div class="agenda">
+        <p class="label rv"><span class="en">Archive — 2025</span><span class="fr">Archives — 2025</span></p>
+        <ul class="agenda__list">
+          <li class="row rv" data-peek="assets/img/dice-kayek.jpg">
+            <span class="row__date"><span class="en">4 – 13 Sept.</span><span class="fr">4 – 13 sept.</span></span>
+            <span class="row__title">SeriEYE <em>×</em> Dice Kayek</span>
+            <span class="row__sub"><span class="en">Edition #1 — Paris Design Week, Saint-Germain-des-Prés</span><span class="fr">Édition #1 — Paris Design Week, Saint-Germain-des-Prés</span></span>
+            <span class="row__place">Paris</span>
+          </li>
+          <li class="row rv" style="--d:.06s" data-peek="assets/img/bel-ouvrage.jpg">
+            <span class="row__date"><span class="en">10 Sept.</span><span class="fr">10 sept.</span></span>
+            <span class="row__title">Bel Ouvrage</span>
+            <span class="row__sub"><span class="en">Auction — celebrating the excellence of the métiers d’art</span><span class="fr">Vente aux enchères — célébration de l’excellence des métiers d’art</span></span>
+            <span class="row__place"></span>
+          </li>
+          <li class="row rv" style="--d:.12s" data-peek="assets/img/art-athina.jpg">
+            <span class="row__date"><span class="en">18 – 22 Sept.</span><span class="fr">18 – 22 sept.</span></span>
+            <span class="row__title">Art Athina</span>
+            <span class="row__sub"><span class="en">First participation — Booth L17</span><span class="fr">Première participation — Stand L17</span></span>
+            <span class="row__place"><span class="en">Athens</span><span class="fr">Athènes</span></span>
+          </li>
+          <li class="row rv" style="--d:.18s" data-peek="assets/img/maison-leleu.jpg">
+            <span class="row__date"><span class="en">21 – 26 Oct.</span><span class="fr">21 – 26 oct.</span></span>
+            <span class="row__title">Maison Leleu <em>« rencontre »</em> SeriEYE</span>
+            <span class="row__sub"><span class="en">During Art Basel Paris week</span><span class="fr">Pendant la semaine d’Art Basel Paris</span></span>
+            <span class="row__place">Paris</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="outro outro--dark" data-dark>
+        <p class="label rv"><span class="en">Next edition</span><span class="fr">Prochaine édition</span></p>
+        <h2 class="mask"><span class="mask__line"><span class="en">See you <em>in 2027.</em></span><span class="fr">Rendez-vous <em>en 2027.</em></span></span></h2>
+        <p class="rv" style="--d:.15s">
+          <span class="en">Contact us for private viewings and access to our events.</span>
+          <span class="fr">Contactez-nous pour des visites privées et l’accès à nos événements.</span>
+        </p>
+        <a class="btn rv" style="--d:.25s" href="#/contact"><span class="en">Get in touch</span><span class="fr">Nous écrire</span></a>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="view" data-view="contact" data-title="Contact — SeriEYE" hidden>
+      <div class="contact">
+        <div class="contact__intro">
+          <p class="eyebrow rv">Contact</p>
+          <h1 class="page-title mask">
+            <span class="mask__line" style="--d:.1s"><span class="en">Let’s</span><span class="fr">Parlons</span></span>
+            <span class="mask__line" style="--d:.22s"><span class="en"><em>meet.</em></span><span class="fr"><em>d’art.</em></span></span>
+          </h1>
+          <ul class="contact__info rv" style="--d:.55s">
+            <li><small>SeriEYE Gallery</small><span>Florent Serieye</span></li>
+            <li><small><span class="en">Apartment gallery</span><span class="fr">Appartement-galerie</span></small><span><span class="en">Paris 10ᵉ · Visits by appointment</span><span class="fr">Paris 10ᵉ · Visites sur rendez-vous</span></span></li>
+            <li><small><span class="en">Phone</span><span class="fr">Téléphone</span></small><a href="tel:+33660600479">+33 6 60 60 04 79</a></li>
+            <li><small>Email</small><a href="mailto:serieye@gmail.com">serieye@gmail.com</a></li>
+            <li><small>Instagram</small><a href="https://www.instagram.com/serieye_/" target="_blank" rel="noopener">@serieye_</a></li>
+          </ul>
+          <figure class="contact__img unveil"><img src="assets/img/piece-10.jpg" alt="Ceramic sculpture on a white plinth" loading="lazy"></figure>
+        </div>
+
+        <form class="form rv" style="--d:.35s" novalidate>
+          <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+          <label class="field"><input type="text" name="name" required placeholder=" "><span><span class="en">Name</span><span class="fr">Nom</span></span></label>
+          <label class="field"><input type="email" name="email" required placeholder=" "><span>Email</span></label>
+          <label class="field"><input type="tel" name="phone" placeholder=" "><span><span class="en">Phone</span><span class="fr">Téléphone</span></span></label>
+          <fieldset class="chips">
+            <legend><span class="en">Subject</span><span class="fr">Sujet</span></legend>
+            <label><input type="radio" name="subject" value="invitation" checked><span>Invitation</span></label>
+            <label><input type="radio" name="subject" value="purchase"><span><span class="en">Artwork enquiry</span><span class="fr">Une œuvre</span></span></label>
+            <label><input type="radio" name="subject" value="advisory"><span><span class="en">Art advisory</span><span class="fr">Conseil en art</span></span></label>
+            <label><input type="radio" name="subject" value="collaboration"><span>Collaboration</span></label>
+          </fieldset>
+          <label class="field field--area"><textarea name="message" rows="4" placeholder=" "></textarea><span><span class="en">Your message</span><span class="fr">Votre message</span></span></label>
+          <button class="btn btn--ink" type="submit"><span class="en">Send</span><span class="fr">Envoyer</span></button>
+          <p class="form__done" role="status" aria-live="polite" hidden>
+            <svg viewBox="0 0 48 30" aria-hidden="true"><path d="M2 15 Q24 -5 46 15 Q24 35 2 15Z"/><circle cx="24" cy="15" r="5"/></svg>
+            <span class="en">Thank you — your message is in good eyes.</span>
+            <span class="fr">Merci — votre message est entre de bons yeux.</span>
+          </p>
+          <p class="form__wait" role="status" hidden><span class="en">Sending…</span><span class="fr">Envoi en cours…</span></p>
+          <p class="form__fail" role="alert" hidden>
+            <span class="en">Your message could not be sent. Please write to <a href="mailto:serieye@gmail.com">serieye@gmail.com</a>.</span>
+            <span class="fr">Votre message n'a pas pu être envoyé. Écrivez à <a href="mailto:serieye@gmail.com">serieye@gmail.com</a>.</span>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-dark>
+    <img class="footer__logo" src="assets/img/logo.png" alt="SeriEYE">
+    <p class="footer__tag">Nomadic by nature.</p>
+    <p class="footer__cities">Paris · Athens · Rome · Milan · Tinos · Pantin · Elsewhere</p>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#/about">About</a><a href="#/events"><span class="en">Editions</span><span class="fr">Éditions</span></a><a href="#/contact">Contact</a>
+      <a href="https://www.instagram.com/serieye_/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p class="footer__legal">© 2026 SeriEYE Gallery · Website by Joe Wellner</p>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
