@@ -143,7 +143,7 @@
     slides[slide].classList.add('is-on');
   }, 2800);
 
-  /* ---------- Contact form: delivered to the gallery's inbox by Formspree ---------- */
+  /* ---------- Contact form: delivered to the gallery's inbox by FormSubmit ---------- */
   const form = $('.form');
   const sendBtn = $('.form button[type="submit"]');
   form.addEventListener('submit', async e => {
@@ -153,10 +153,15 @@
     sendBtn.disabled = true;
     $('.form__wait').hidden = false;
     try {
-      const data = new FormData(form);
-      data.set('subject', 'SeriEYE website — ' + data.get('subject')); // Formspree uses "subject" as the email's subject line
-      const res = await fetch('https://formspree.io/f/xvgwgalq', { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-      if (!res.ok) throw new Error('not delivered');
+      // The previous site's Formspree form accepted messages but delivered them to an inbox nobody reads.
+      const res = await fetch('https://formsubmit.co/ajax/serieye@gmail.com', {
+        method: 'POST',
+        keepalive: true, // FormSubmit can take a minute to answer: the message still leaves if the visitor closes the page
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), _subject: 'SeriEYE website — new message', _template: 'table' })
+      });
+      // FormSubmit answers 200 with success "false" when the inbox owner has not activated the form.
+      if (String((await res.json()).success) !== 'true') throw new Error('not delivered');
       $('.form__done').hidden = false;
       sendBtn.hidden = true;
     } catch {
