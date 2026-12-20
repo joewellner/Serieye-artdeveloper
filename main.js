@@ -143,7 +143,7 @@
     slides[slide].classList.add('is-on');
   }, 2800);
 
-  /* ---------- Contact form: delivered to the gallery's inbox by FormSubmit ---------- */
+  /* ---------- Contact form: delivered by Web3Forms to the inbox its access key belongs to ---------- */
   const form = $('.form');
   const sendBtn = $('.form button[type="submit"]');
   form.addEventListener('submit', async e => {
@@ -152,22 +152,21 @@
     $('.form__fail').hidden = true;
     sendBtn.disabled = true;
     $('.form__wait').hidden = false;
-    // FormSubmit sometimes takes minutes: past 15 s, and on failure, offer the same message as a ready-made email.
+    // Past 15 s, and on failure, offer the same message as a ready-made email.
     const d = Object.fromEntries(new FormData(form));
     const mail = 'mailto:serieye@gmail.com?subject=' + encodeURIComponent('SeriEYE website — ' + d.subject)
       + '&body=' + encodeURIComponent([d.message, '', d.name, d.phone].join('\n'));
     $$('.form__fail a, .form__slow a').forEach(a => { a.href = mail; });
     const slow = setTimeout(() => { $('.form__slow').hidden = false; }, 15000);
     try {
-      // The previous site's Formspree form accepted messages but delivered them to an inbox nobody reads.
-      const res = await fetch('https://formsubmit.co/ajax/serieye@gmail.com', {
+      // Tried before: Formspree (the old form delivers to an inbox nobody reads) and FormSubmit (minutes to answer).
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        keepalive: true, // FormSubmit can take a minute to answer: the message still leaves if the visitor closes the page
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), _subject: 'SeriEYE website — new message', _template: 'table' })
+        // The access key is public by design: it only names the inbox that receives the messages.
+        body: JSON.stringify({ ...d, subject: 'SeriEYE website — ' + d.subject, access_key: 'a7d2d5cf-26c4-4621-8395-a22b383bf93a' })
       });
-      // FormSubmit answers 200 with success "false" when the inbox owner has not activated the form.
-      if (String((await res.json()).success) !== 'true') throw new Error('not delivered');
+      if (!(await res.json()).success) throw new Error('not delivered');
       $('.form__done').hidden = false;
       sendBtn.hidden = true;
     } catch {
