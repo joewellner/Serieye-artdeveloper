@@ -390,57 +390,79 @@ html[data-lang="en"] .nav__lang [data-l="en"], html[data-lang="fr"] .nav__lang [
 .footer__legal { font: 400 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; opacity: .4; margin-top: 2rem; }
 
 /* ---------- Small screens ---------- */
+/* Tablets in portrait and phones: compact menu, the film read top to bottom, stacked lists. */
 @media (max-width: 860px) {
   .nav { gap: 1.2rem; }
   .nav__links { gap: 1rem; }
   .nav__links a { font-size: .62rem; letter-spacing: .16em; }
   .nav__lang { font-size: .62rem; }
+  /* fingers need taller targets than a mouse: the menu keeps its height, the links take more of it */
+  .nav { padding-block: 1rem; }
+  .nav__links a, .nav__lang { padding-block: 1.6em; }
+  .nav__links a::after { bottom: 1em; }
+  /* small capitals that wrap onto a second line need air between the lines */
+  .eyebrow, .label, .footer__legal, .invite__meta { line-height: 1.7; }
+  .invite__meta { text-align: center; }
+  .ed__artists li { line-height: 1.3; }
   .hero { justify-content: flex-start; padding-top: 7.5rem; }
   .hero__film video { object-position: 60% 50%; }
   .hero__film::after { background: linear-gradient(180deg, rgba(245, 241, 235, .94) 0%, rgba(245, 241, 235, .8) 38%, rgba(245, 241, 235, .12) 66%, rgba(245, 241, 235, .9) 100%); }
   .film-ctl__label, .film-ctl__bar { display: none; }
-  .manifesto__cols, .invite, .about-hero, .home-ideal, .is, .ed__head, .ed__body, .vision, .beyond, .advisory, .contact, .quote__rest { grid-template-columns: 1fr; }
-  .vision__a { display: none; }
+  .ed__body, .contact { grid-template-columns: 1fr; }
+  .vision__a, .home-ideal__b, .contact__img { display: none; }
+  .ed__artists { position: static; }
+  .crate__door--r .crate__stencil--t, .crate__stencil--b { display: none; }
+  .facts div { gap: 1rem; }
+  .about-hero { padding-top: 7.5rem; }
+  .row { grid-template-columns: 1fr auto; gap: .6rem 1rem; }
+  .row__title, .row__sub { grid-column: 1 / -1; }
+  .row__place { grid-row: 1; grid-column: 2; }
+  .form { position: static; }
+}
+
+/* Tablets in portrait keep text and image side by side, on two columns instead of three. */
+@media (min-width: 641px) and (max-width: 860px) {
+  .vision { grid-template-columns: 1.35fr .65fr; }
+  .home-ideal { grid-template-columns: .8fr 1.2fr; }
+  .ed__artists ul { columns: 3; }
+  /* the pieces are sized on the screen height: keep them large enough on a phone held sideways */
+  .piece img { height: max(var(--h), 15rem); }
+}
+
+@media (min-width: 641px) and (max-width: 860px) and (min-height: 600px) {
+  .hero__title { font-size: clamp(4.6rem, 11vw, 6rem); }
+}
+
+/* Phones: one column. */
+@media (max-width: 640px) {
+  .manifesto__cols, .invite, .about-hero, .home-ideal, .is, .ed__head, .vision, .beyond, .advisory, .quote__rest { grid-template-columns: 1fr; }
   .vision__b { width: 60%; justify-self: end; }
   .ed__hang { grid-template-columns: 1fr 1fr; }
   .ed__hang figure { grid-column: auto; }
   .ed__hang figure:first-child { grid-column: 1 / -1; }
-  .ed__artists { position: static; }
   .piece figcaption { position: static; margin-top: 1rem; }
   .piece img { width: 66vw; height: auto; }
-  .crate__door--r .crate__stencil--t { display: none; }
-  .facts div { gap: 1rem; }
   .quote__rest cite { grid-column: 1; }
   .manifesto__cols { justify-content: start; }
   .sel__track { padding-bottom: 2rem; }
   .sel__nav { display: none; }
   .sel__end { white-space: normal; min-width: 80vw; padding: 0 0 3rem; }
   .sel__floor { display: none; }
-  .about-hero { padding-top: 7.5rem; }
-  .home-ideal__b { display: none; }
   .is__side { position: static; }
   .compass { width: 9rem; }
   .is__list li { opacity: 1; }
-  .row { grid-template-columns: 1fr auto; gap: .6rem 1rem; }
-  .row__title, .row__sub { grid-column: 1 / -1; }
-  .row__place { grid-row: 1; grid-column: 2; }
   .cities__foot { flex-direction: column; align-items: start; }
-  .form { position: static; }
-  .contact__img { display: none; }
   .contact__info li { grid-template-columns: 1fr; gap: .5rem; }
-  .crate__stencil--b { display: none; }
+  /* the portrait's frame was touching the edge of the screen */
+  .framed { outline-offset: 8px; }
 }
 
-/* Tablets in portrait use the one-column layout: keep photographs from filling the whole screen. */
-@media (min-width: 600px) and (max-width: 860px) {
-  .beyond__a, .home-ideal__a, .about-hero__portrait, .advisory__img { max-width: 26rem; }
-  .vision__b { width: 22rem; }
-  .ed--paris .ed__hang, .ed--pantin .ed__hang { max-width: 34rem; }
-}
-
-/* Phones held sideways: the title covers the whole film, so the veil stays even to keep it readable. */
-@media (max-width: 860px) and (max-height: 500px) {
+/* Phones held sideways: the title covers the whole film, so the veil stays even and the title shrinks to fit the screen. */
+@media (max-height: 500px) {
   .hero__film::after { background: rgba(245, 241, 235, .8); }
+  .hero { padding-top: 5.5rem; }
+  .hero__title { font-size: clamp(2.6rem, 13vh, 5rem); margin: 1rem 0 1.2rem; }
+  .scrollcue { visibility: hidden; }
 }
 
 /* Narrow phones (small Android, iPhone SE and mini): the menu no longer fits and was crushing the logo. */
